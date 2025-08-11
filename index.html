@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lật ảnh dọc Responsive</title>
+<style>
+body {
+    background: #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.book {
+    width: 90vw;         /* 90% chiều rộng màn hình */
+    max-width: 400px;    /* không quá rộng */
+    aspect-ratio: 3/5;   /* tỉ lệ ảnh dọc */
+    perspective: 1000px;
+    cursor: pointer;
+}
+.page {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+}
+.page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* giữ nguyên tỉ lệ ảnh */
+    background: white;   /* nền trắng nếu ảnh không đủ che */
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.page img:last-child {
+    transform: rotateY(180deg);
+}
+.book.flipped .page {
+    transform: rotateY(-180deg);
+}
+
+/* Đảm bảo khung hiển thị đẹp trên màn hình nhỏ */
+@media (max-width: 500px) {
+    .book {
+        max-width: 300px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="book" id="book">
+    <div class="page">
+        <img src="trang1.png" alt="Ảnh 1">
+        <img src="trang2.png" alt="Ảnh 2">
+    </div>
+</div>
+
+<script>
+// Click hoặc chạm để lật
+const book = document.getElementById('book');
+book.addEventListener('click', () => {
+    book.classList.toggle('flipped');
+});
+
+// Vuốt trên điện thoại
+let startX = 0;
+book.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+});
+book.addEventListener('touchend', e => {
+    let endX = e.changedTouches[0].clientX;
+    if (endX < startX - 50 || endX > startX + 50) {
+        book.classList.toggle('flipped');
+    }
+});
+</script>
+
+</body>
+</html>
